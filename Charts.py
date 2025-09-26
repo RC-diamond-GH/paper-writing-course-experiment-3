@@ -9,14 +9,15 @@ font_path = r'/System/Library/Fonts/STHeiti Medium.ttc'
 class TemperatureAnimator:
     def __init__(self, csv_path):
         try:
-            # 读取数据，并将第一列作为日期索引
             self.df = pd.read_csv(csv_path, index_col=0, parse_dates=True)
+            
+            self.df.sort_index(inplace=True)
+            
+            # 赋值操作
             self.cities = self.df.columns
             self.dates = self.df.index
             
-            # 解决matplotlib中文显示问题
-            # 请确保你的系统中有这个字体，或者换成你有的任何中文字体
-            self.font = FontProperties(fname=font_path, size=12) 
+            self.font = FontProperties(fname=font_path, size=12)
             print("数据加载成功！")
 
         except FileNotFoundError:
@@ -25,6 +26,7 @@ class TemperatureAnimator:
         except Exception as e:
             print(f"加载数据时发生错误: {e}")
             self.df = None
+
 
     def _get_consistent_colors(self):
         cmap = plt.get_cmap('tab10')
